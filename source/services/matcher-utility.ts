@@ -1,4 +1,4 @@
-import { BlockListEntry } from '../types';
+import { BlockListEntry, Transaction } from '../types';
 
 export function isBlocked(
   orderId: string,
@@ -8,4 +8,16 @@ export function isBlocked(
   return blockListEntries.some(
     (entry) => entry.orderId === orderId && entry.transactionId === transactionId
   );
+}
+
+export function getTransactionId(
+  transaction: Transaction
+): string {
+  const {
+    orderId,
+    customer,
+    txnType,
+  } = transaction;
+
+  return `${orderId}:${customer}:${txnType}`;
 }

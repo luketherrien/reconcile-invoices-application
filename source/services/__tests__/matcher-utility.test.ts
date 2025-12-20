@@ -1,5 +1,5 @@
-import { isBlocked } from '../matcher-utility'
-import { BlockListEntry } from '../../types'
+import { isBlocked, getTransactionId } from '../matcher-utility'
+import { BlockListEntry, Transaction } from '../../types'
 
 describe('Is Blocked', () => {
   const blockListEntries: BlockListEntry[] = [
@@ -20,5 +20,23 @@ describe('Is Blocked', () => {
   it('Returns False When Empty Block List', () => {
     const actual = isBlocked('18G', '1BG', [])
     expect(actual).toBe(false)
+  })
+})
+
+describe('Get Transaction Id', () => {
+  it('Returns Formatted Transaction Id', () => {
+    const transaction: Transaction = {
+      orderId: '18G',
+      customer: 'Alexis Abe',
+      date: '2023-07-12',
+      item: 'Tool A',
+      price: 1.23,
+      txnType: 'payment',
+      txnAmount: 1.23,
+    }
+
+    const actual = getTransactionId(transaction)
+
+    expect(actual).toBe('18G:Alexis Abe:payment')
   })
 })
