@@ -16,6 +16,11 @@
     "deploy:preview": "npm run export && firebase hosting:channel:deploy preview"
   },
   "dependencies": {
+    "@emotion/cache": "*",
+    "@emotion/react": "*",
+    "@emotion/styled": "*",
+    "@mui/material": "*",
+    "@mui/material-nextjs": "*",
     "dotenv": "*",
     "firebase": "*",
     "next": "*",
