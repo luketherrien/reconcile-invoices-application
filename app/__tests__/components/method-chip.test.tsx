@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import MethodChip from '../method-chip';
+import MethodChip from '../../components/method-chip';
 import { Method } from '../../../source/types';
 
 describe('Method Chip', () => {

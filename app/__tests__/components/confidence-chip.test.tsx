@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import ConfidenceChip from '../confidence-chip';
+import ConfidenceChip from '../../components/confidence-chip';
 
 describe('Confidence Chip', () => {
   it('Displays Percentage Correctly', () => {
