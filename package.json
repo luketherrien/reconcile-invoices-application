@@ -23,6 +23,7 @@
     "@mui/material-nextjs": "*",
     "dotenv": "*",
     "firebase": "*",
+    "fuzzball": "*",
     "next": "*",
     "react": "*",
     "react-dom": "*"
