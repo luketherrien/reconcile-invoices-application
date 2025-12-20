@@ -11,3 +11,4 @@
 - Add ability to delete order
 - Add ability to update order
 - Create LLM matching service that uses approvals and rejections
+- Improve Lighthouse score
