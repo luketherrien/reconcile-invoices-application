@@ -19,6 +19,7 @@
     "@emotion/cache": "*",
     "@emotion/react": "*",
     "@emotion/styled": "*",
+    "@mui/icons-material": "*",
     "@mui/material": "*",
     "@mui/material-nextjs": "*",
     "dotenv": "*",
