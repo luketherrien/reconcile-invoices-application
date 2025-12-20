@@ -1,0 +1,15 @@
+# Dependencies
+/node_modules
+
+# Next
+.next
+
+# Production
+build
+
+# Environment Variables
+.env
+
+# Typescript
+*.tsbuildinfo
+next-env.d.ts

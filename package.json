@@ -1,0 +1,38 @@
+{
+  "name": "reconcile-invoices-application",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "export": "next build",
+    "develop": "next dev --turbopack",
+    "lint": "next lint",
+    "start": "next start",
+    "prepare": "husky",
+    "deploy": "npm run export && firebase deploy --only hosting",
+    "deploy:preview": "npm run export && firebase hosting:channel:deploy preview"
+  },
+  "dependencies": {
+    "dotenv": "*",
+    "firebase": "*",
+    "next": "*",
+    "react": "*",
+    "react-dom": "*"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "@types/react": "*",
+    "@types/react-dom": "*",
+    "eslint": "*",
+    "eslint-config-next": "*",
+    "firebase-tools": "*",
+    "husky": "*",
+    "lint-staged": "*",
+    "typescript": "*"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix"
+    ]
+  }
+}
