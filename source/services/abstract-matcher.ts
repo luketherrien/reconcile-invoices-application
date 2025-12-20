@@ -5,11 +5,11 @@ import { isBlocked, getTransactionId } from './matcher-utility';
 export abstract class AbstractMatcher implements MatcherService {
   protected abstract method: Method;
 
-  matchOrders(
+  async matchOrders(
     orders: Order[],
     transactions: Transaction[],
     matcherOptions: MatcherOptions = {}
-  ): Match[] {
+  ): Promise<Match[]> {
     const { blockListEntries = [] } = matcherOptions;
     const matches: Match[] = [];
 

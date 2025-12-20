@@ -14,8 +14,8 @@ describe('Exact Matcher', () => {
     { customer: 'Alexis Abe', orderId: '1BG', date: '2023-07-12', item: 'Tool A', price: 1.23, txnType: 'payment', txnAmount: 1.23 },
   ]
 
-  it('Matches When Customer And OrderId Are Exact', () => {
-    const actual = matcher.matchOrders(orders, transactions)
+  it('Matches When Customer And OrderId Are Exact', async () => {
+    const actual = await matcher.matchOrders(orders, transactions)
 
     expect(actual).toHaveLength(2)
     expect(actual[0].transactions).toHaveLength(1)
@@ -24,29 +24,29 @@ describe('Exact Matcher', () => {
     expect(actual[0].method).toBe(Method.Exact)
   })
 
-  it('Returns Empty Transactions When No Match', () => {
-    const actual = matcher.matchOrders(orders, transactions)
+  it('Returns Empty Transactions When No Match', async () => {
+    const actual = await matcher.matchOrders(orders, transactions)
 
     expect(actual[1].transactions).toHaveLength(0)
     expect(actual[1].confidence).toBe(0)
   })
 
-  it('Matches Case Insensitive', () => {
+  it('Matches Case Insensitive', async () => {
     const upperCaseOrders: Order[] = [
       { customer: 'ALEX ABEL', orderId: '18G', date: '2023-07-11', item: 'Tool A', price: 1.23 },
     ]
 
-    const actual = matcher.matchOrders(upperCaseOrders, transactions)
+    const actual = await matcher.matchOrders(upperCaseOrders, transactions)
 
     expect(actual[0].transactions).toHaveLength(1)
   })
 
-  it('Respects Block List', () => {
+  it('Respects Block List', async () => {
     const blockListEntries = [
       { orderId: '18G', transactionId: '18G:Alex Abel:payment', createdAt: new Date() },
     ]
 
-    const actual = matcher.matchOrders(orders, transactions, { blockListEntries })
+    const actual = await matcher.matchOrders(orders, transactions, { blockListEntries })
 
     expect(actual[0].transactions).toHaveLength(0)
   })

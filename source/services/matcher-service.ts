@@ -5,5 +5,5 @@ export interface MatcherService {
     orders: Order[],
     transactions: Transaction[],
     matcherOptions?: MatcherOptions
-  ): Match[];
+  ): Promise<Match[]>;
 }
