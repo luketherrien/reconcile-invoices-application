@@ -8,6 +8,9 @@
     "develop": "next dev --turbopack",
     "lint": "next lint",
     "start": "next start",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "prepare": "husky",
     "deploy": "npm run export && firebase deploy --only hosting",
     "deploy:preview": "npm run export && firebase hosting:channel:deploy preview"
@@ -20,6 +23,10 @@
     "react-dom": "*"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "*",
+    "@testing-library/react": "*",
+    "@testing-library/user-event": "*",
+    "@types/jest": "*",
     "@types/node": "*",
     "@types/react": "*",
     "@types/react-dom": "*",
@@ -27,6 +34,8 @@
     "eslint-config-next": "*",
     "firebase-tools": "*",
     "husky": "*",
+    "jest": "*",
+    "jest-environment-jsdom": "*",
     "lint-staged": "*",
     "typescript": "*"
   },
