@@ -19,3 +19,14 @@
 
 ---
 
+## Fuzzy Matching Weights
+
+**Decision:** Order ID 40%, Customer 30%, Item 15%, Price 15%
+
+**Why:**
+- Order ID is primary key, highest weight for matching accuracy
+- Customer is required field, second highest for validation
+- Item and price are optional/may vary, lower weights
+
+---
+
