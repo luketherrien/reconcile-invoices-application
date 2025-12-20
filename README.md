@@ -39,8 +39,24 @@ Configure during initialization:
 - Public directory: `out`
 - Single-page app: **No**
 
-### Deploy
+### Manual Deploy
 
 ```shell
 npm run deploy
 ```
+
+### Automatic Deployment with GitHub Actions
+
+**Setup:**
+
+1. Generate Firebase token:
+```shell
+npx firebase login:ci
+```
+
+2. Add the following secrets to your GitHub repository (`Settings → Secrets and variables → Actions → New repository secret`):
+
+- `FIREBASE_TOKEN` - Token from step 1
+- All `NEXT_PUBLIC_*` variables from your `.env` file
+
+Once configured, pushes to `development` deploy to production and pull requests create preview channels.
