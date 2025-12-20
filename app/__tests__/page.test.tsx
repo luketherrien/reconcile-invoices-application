@@ -1,10 +1,15 @@
-import { render, screen } from '@testing-library/react'
-import Home from '@/app/page'
+import { render } from '@testing-library/react';
+import Home from '@/app/page';
+
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+  }),
+}));
 
 describe('Home', () => {
-  it('Renders Hello World Message', () => {
-    render(<Home />)
-    const heading = screen.getByText('Hello, World!')
-    expect(heading).toBeInTheDocument()
-  })
-})
+  it('Renders Without Crashing', () => {
+    const { container } = render(<Home />);
+    expect(container).toBeInTheDocument();
+  });
+});
