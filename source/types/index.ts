@@ -8,3 +8,4 @@ export * from './status';
 export * from './method';
 export * from './review-state-entry';
 export * from './matcher-options';
+export * from './local-storage';
