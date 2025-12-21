@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
-import { Box, Container, Alert, SxProps, Theme } from '@mui/material';
 import {
   Order,
   Transaction,
@@ -15,18 +14,8 @@ import { ExactMatcher } from '../../source/services/exact-matcher';
 import { FuzzyMatcher } from '../../source/services/fuzzy-matcher';
 import OrderTableFilters from '../components/order-table-filters';
 import OrderTable from '../components/order-table';
-import NavigationBar from '../components/navigation-bar';
-import LoadingSpinner from '../components/loading-spinner';
+import PageLayout from '../components/page-layout';
 import { DEFAULT_ROWS_PER_PAGE } from '../constants/pagination';
-
-const errorContainerStyles: SxProps<Theme> = {
-  mt: 4,
-};
-
-const contentContainerStyles: SxProps<Theme> = {
-  mt: 3,
-  mb: 3,
-};
 
 export default function OrdersPage() {
   const [matches, setMatches] = useState<OrderMatch[]>([]);
@@ -153,43 +142,24 @@ export default function OrdersPage() {
     setReviewState([...reviewState, newEntry]);
   };
 
-  if (loading) {
-    return <LoadingSpinner />;
-  }
-
-  if (error) {
-    return (
-      <Box>
-        <NavigationBar />
-        <Container sx={errorContainerStyles}>
-          <Alert severity="error">{error}</Alert>
-        </Container>
-      </Box>
-    );
-  }
-
   return (
-    <Box>
-      <NavigationBar />
+    <PageLayout loading={loading} error={error}>
+      <OrderTableFilters
+        selectedMethod={selectedMethod}
+        minConfidence={minConfidence}
+        onMethodChange={setSelectedMethod}
+        onConfidenceChange={setMinConfidence}
+      />
 
-      <Container sx={contentContainerStyles}>
-        <OrderTableFilters
-          selectedMethod={selectedMethod}
-          minConfidence={minConfidence}
-          onMethodChange={setSelectedMethod}
-          onConfidenceChange={setMinConfidence}
-        />
-
-        <OrderTable
-          matches={filteredMatches}
-          page={page}
-          rowsPerPage={rowsPerPage}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-          onApprove={handleApprove}
-          onReject={handleReject}
-        />
-      </Container>
-    </Box>
+      <OrderTable
+        matches={filteredMatches}
+        page={page}
+        rowsPerPage={rowsPerPage}
+        onPageChange={handleChangePage}
+        onRowsPerPageChange={handleChangeRowsPerPage}
+        onApprove={handleApprove}
+        onReject={handleReject}
+      />
+    </PageLayout>
   );
 }
