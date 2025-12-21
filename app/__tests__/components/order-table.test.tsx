@@ -158,7 +158,7 @@ describe('Order Table', () => {
       <OrderTable
         matches={mockMatches}
         page={0}
-        rowsPerPage={2}
+        rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
@@ -168,15 +168,43 @@ describe('Order Table', () => {
 
     expect(screen.getByText('ORD001')).toBeInTheDocument();
     expect(screen.getByText('ORD002')).toBeInTheDocument();
-    expect(screen.queryByText('ORD003')).not.toBeInTheDocument();
+    expect(screen.getByText('ORD003')).toBeInTheDocument();
   });
 
   it('Shows Second Page Of Orders', () => {
+    const manyMatches: OrderMatch[] = Array.from({ length: 12 }, (_, i) => ({
+      order: {
+        customer: `Customer ${i + 1}`,
+        orderId: `ORD${String(i + 1).padStart(3, '0')}`,
+        date: '2023-01-01',
+        item: `Widget ${i + 1}`,
+        price: 50.0,
+      },
+      groups: [
+        {
+          method: Method.Exact,
+          confidence: 1.0,
+          transactions: [
+            {
+              customer: `Customer ${i + 1}`,
+              orderId: `ORD${String(i + 1).padStart(3, '0')}`,
+              date: '2023-01-01',
+              item: `Widget ${i + 1}`,
+              price: 50.0,
+              txnType: 'payment',
+              txnAmount: 50.0,
+            },
+          ],
+        },
+      ],
+      status: Status.PendingReview,
+    }));
+
     render(
       <OrderTable
-        matches={mockMatches}
+        matches={manyMatches}
         page={1}
-        rowsPerPage={2}
+        rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
@@ -185,16 +213,44 @@ describe('Order Table', () => {
     );
 
     expect(screen.queryByText('ORD001')).not.toBeInTheDocument();
-    expect(screen.queryByText('ORD002')).not.toBeInTheDocument();
-    expect(screen.getByText('ORD003')).toBeInTheDocument();
+    expect(screen.getByText('ORD006')).toBeInTheDocument();
+    expect(screen.getByText('ORD010')).toBeInTheDocument();
   });
 
   it('Calls OnPageChange When Next Page Clicked', () => {
+    const manyMatches: OrderMatch[] = Array.from({ length: 8 }, (_, i) => ({
+      order: {
+        customer: `Customer ${i + 1}`,
+        orderId: `ORD${String(i + 1).padStart(3, '0')}`,
+        date: '2023-01-01',
+        item: `Widget ${i + 1}`,
+        price: 50.0,
+      },
+      groups: [
+        {
+          method: Method.Exact,
+          confidence: 1.0,
+          transactions: [
+            {
+              customer: `Customer ${i + 1}`,
+              orderId: `ORD${String(i + 1).padStart(3, '0')}`,
+              date: '2023-01-01',
+              item: `Widget ${i + 1}`,
+              price: 50.0,
+              txnType: 'payment',
+              txnAmount: 50.0,
+            },
+          ],
+        },
+      ],
+      status: Status.PendingReview,
+    }));
+
     render(
       <OrderTable
-        matches={mockMatches}
+        matches={manyMatches}
         page={0}
-        rowsPerPage={2}
+        rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}

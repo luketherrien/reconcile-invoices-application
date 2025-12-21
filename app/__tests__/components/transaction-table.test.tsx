@@ -96,7 +96,7 @@ describe('Transaction Table', () => {
       <TransactionTable
         transactions={mockTransactions}
         page={0}
-        rowsPerPage={2}
+        rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
       />
@@ -104,31 +104,51 @@ describe('Transaction Table', () => {
 
     expect(screen.getByText('Alice Johnson')).toBeInTheDocument();
     expect(screen.getByText('Bob Smith')).toBeInTheDocument();
-    expect(screen.queryByText('Carol White')).not.toBeInTheDocument();
+    expect(screen.getByText('Carol White')).toBeInTheDocument();
   });
 
   it('Shows Second Page Of Transactions', () => {
+    const manyTransactions: Transaction[] = Array.from({ length: 12 }, (_, i) => ({
+      customer: `Customer ${i + 1}`,
+      orderId: `ORD${String(i + 1).padStart(3, '0')}`,
+      date: '2023-01-01',
+      item: `Widget ${i + 1}`,
+      price: 50.0,
+      txnType: 'payment',
+      txnAmount: 50.0,
+    }));
+
     render(
       <TransactionTable
-        transactions={mockTransactions}
+        transactions={manyTransactions}
         page={1}
-        rowsPerPage={2}
+        rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
       />
     );
 
-    expect(screen.queryByText('Alice Johnson')).not.toBeInTheDocument();
-    expect(screen.queryByText('Bob Smith')).not.toBeInTheDocument();
-    expect(screen.getByText('Carol White')).toBeInTheDocument();
+    expect(screen.queryByText('Customer 1')).not.toBeInTheDocument();
+    expect(screen.getByText('Customer 6')).toBeInTheDocument();
+    expect(screen.getByText('Customer 10')).toBeInTheDocument();
   });
 
   it('Calls OnPageChange When Next Page Clicked', () => {
+    const manyTransactions: Transaction[] = Array.from({ length: 8 }, (_, i) => ({
+      customer: `Customer ${i + 1}`,
+      orderId: `ORD${String(i + 1).padStart(3, '0')}`,
+      date: '2023-01-01',
+      item: `Widget ${i + 1}`,
+      price: 50.0,
+      txnType: 'payment',
+      txnAmount: 50.0,
+    }));
+
     render(
       <TransactionTable
-        transactions={mockTransactions}
+        transactions={manyTransactions}
         page={0}
-        rowsPerPage={2}
+        rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
       />
