@@ -300,6 +300,7 @@ export default function OrdersPage() {
 
         <OrderTable
           matches={filteredMatches}
+          reviewStateEntries={reviewState}
           page={page}
           rowsPerPage={rowsPerPage}
           onPageChange={handleChangePage}

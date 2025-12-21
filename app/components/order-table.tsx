@@ -14,7 +14,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-import { OrderMatch, Transaction, Order } from '../../source/types';
+import { OrderMatch, Transaction, Order, ReviewStateEntry } from '../../source/types';
 import OrderTableRow from './order-table-row';
 import { ROWS_PER_PAGE_OPTIONS } from '../constants/pagination';
 
@@ -26,6 +26,7 @@ const fabStyles: SxProps<Theme> = {
 
 interface OrderTableProps {
   matches: OrderMatch[];
+  reviewStateEntries: ReviewStateEntry[];
   page: number;
   rowsPerPage: number;
   onPageChange: (event: unknown, newPage: number) => void;
@@ -52,6 +53,7 @@ const headerRowStyles: SxProps<Theme> = {
 
 export default function OrderTable({
   matches,
+  reviewStateEntries,
   page,
   rowsPerPage,
   onPageChange,
@@ -109,6 +111,7 @@ export default function OrderTable({
               <OrderTableRow
                 key={match.order.orderId}
                 orderMatch={match}
+                reviewStateEntries={reviewStateEntries}
                 onApprove={onApprove}
                 onReject={onReject}
                 onEdit={onEditOrder}

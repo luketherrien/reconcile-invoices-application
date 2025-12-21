@@ -46,6 +46,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -67,6 +68,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -86,6 +88,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -107,6 +110,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -125,6 +129,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -148,6 +153,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={noMatchOrder}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -166,6 +172,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}
@@ -193,6 +200,7 @@ describe('Order Table Row', () => {
         <tbody>
           <OrderTableRow
             orderMatch={mockOrderMatch}
+            reviewStateEntries={[]}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
             onEdit={mockOnEdit}

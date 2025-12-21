@@ -103,6 +103,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -128,6 +129,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -149,6 +151,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -169,6 +172,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={5}
         onPageChange={mockOnPageChange}
@@ -218,6 +222,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={manyMatches}
+        reviewStateEntries={[]}
         page={1}
         rowsPerPage={5}
         onPageChange={mockOnPageChange}
@@ -267,6 +272,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={manyMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={5}
         onPageChange={mockOnPageChange}
@@ -289,6 +295,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -314,6 +321,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={[]}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -334,6 +342,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={[]}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -354,6 +363,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -373,6 +383,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
@@ -400,6 +411,7 @@ describe('Order Table', () => {
     render(
       <OrderTable
         matches={mockMatches}
+        reviewStateEntries={[]}
         page={0}
         rowsPerPage={10}
         onPageChange={mockOnPageChange}

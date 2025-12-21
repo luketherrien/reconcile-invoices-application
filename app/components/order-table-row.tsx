@@ -18,13 +18,14 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { OrderMatch, Transaction, Order } from '../../source/types';
+import { OrderMatch, Transaction, Order, ReviewStateEntry } from '../../source/types';
 import MethodChip from './method-chip';
 import ConfidenceChip from './confidence-chip';
 import TransactionTableRow from './transaction-table-row';
 
 interface OrderTableRowProps {
   orderMatch: OrderMatch;
+  reviewStateEntries: ReviewStateEntry[];
   onApprove: (orderMatch: OrderMatch, transaction: Transaction) => void;
   onReject: (orderMatch: OrderMatch, transaction: Transaction) => void;
   onEdit: (order: Order) => void;
@@ -54,6 +55,7 @@ const collapseCellStyles: SxProps<Theme> = {
 
 export default function OrderTableRow({
   orderMatch,
+  reviewStateEntries,
   onApprove,
   onReject,
   onEdit,
@@ -64,6 +66,14 @@ export default function OrderTableRow({
   const confidences = Array.from(
     new Set(orderMatch.groups.map((group) => group.confidence))
   ).sort((first, second) => second - first);
+
+  const getReviewStatus = (transaction: Transaction) => {
+    const transactionId = `${transaction.orderId}:${transaction.customer}:${transaction.txnType}`;
+    const entry = reviewStateEntries.find(
+      (e: ReviewStateEntry) => e.orderId === orderMatch.order.orderId && e.transactionId === transactionId
+    );
+    return entry?.status;
+  };
 
   return (
     <>
@@ -161,6 +171,7 @@ export default function OrderTableRow({
                             <TransactionTableRow
                               key={txIndex}
                               transaction={transaction}
+                              reviewStatus={getReviewStatus(transaction)}
                               onApprove={() => onApprove(orderMatch, transaction)}
                               onReject={() => onReject(orderMatch, transaction)}
                             />

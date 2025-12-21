@@ -1,12 +1,15 @@
 import { TableRow, TableCell, IconButton, Box, SxProps, Theme, Tooltip } from '@mui/material';
 import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
 import ThumbDownOutlinedIcon from '@mui/icons-material/ThumbDownOutlined';
+import ThumbUpIcon from '@mui/icons-material/ThumbUp';
+import ThumbDownIcon from '@mui/icons-material/ThumbDown';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { Transaction } from '../../source/types';
+import { Transaction, Status } from '../../source/types';
 
 interface TransactionTableRowProps {
   transaction: Transaction;
+  reviewStatus?: Status;
   onApprove?: () => void;
   onReject?: () => void;
   onEdit?: (transaction: Transaction) => void;
@@ -20,6 +23,7 @@ const actionButtonsStyles: SxProps<Theme> = {
 
 export default function TransactionTableRow({
   transaction,
+  reviewStatus,
   onApprove,
   onReject,
   onEdit,
@@ -28,6 +32,9 @@ export default function TransactionTableRow({
   const hasApproveRejectActions = onApprove && onReject;
   const hasEditDeleteActions = onEdit && onDelete;
   const hasAnyActions = hasApproveRejectActions || hasEditDeleteActions;
+
+  const isApproved = reviewStatus === Status.Approved;
+  const isRejected = reviewStatus === Status.Rejected;
 
   return (
     <TableRow>
@@ -49,7 +56,7 @@ export default function TransactionTableRow({
                   onClick={onApprove}
                   aria-label="Approve match"
                 >
-                  <ThumbUpOutlinedIcon />
+                  {isApproved ? <ThumbUpIcon /> : <ThumbUpOutlinedIcon />}
                 </IconButton>
                 <IconButton
                   color="error"
@@ -57,7 +64,7 @@ export default function TransactionTableRow({
                   onClick={onReject}
                   aria-label="Reject match"
                 >
-                  <ThumbDownOutlinedIcon />
+                  {isRejected ? <ThumbDownIcon /> : <ThumbDownOutlinedIcon />}
                 </IconButton>
               </>
             )}
