@@ -15,6 +15,8 @@ describe('Transaction Table Row', () => {
 
   const mockOnApprove = jest.fn();
   const mockOnReject = jest.fn();
+  const mockOnEdit = jest.fn();
+  const mockOnDelete = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -156,5 +158,81 @@ describe('Transaction Table Row', () => {
 
     const icons = container.querySelectorAll('svg');
     expect(icons.length).toBe(2);
+  });
+
+  it('Displays Edit And Delete Actions When Handlers Provided', () => {
+    render(
+      <table>
+        <tbody>
+          <TransactionTableRow
+            transaction={mockTransaction}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
+          />
+        </tbody>
+      </table>
+    );
+
+    expect(screen.getByLabelText('Edit transaction')).toBeInTheDocument();
+    expect(screen.getByLabelText('Delete transaction')).toBeInTheDocument();
+  });
+
+  it('Calls OnEdit When Edit Button Clicked', () => {
+    render(
+      <table>
+        <tbody>
+          <TransactionTableRow
+            transaction={mockTransaction}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
+          />
+        </tbody>
+      </table>
+    );
+
+    const editButton = screen.getByLabelText('Edit transaction');
+    fireEvent.click(editButton);
+
+    expect(mockOnEdit).toHaveBeenCalledTimes(1);
+    expect(mockOnEdit).toHaveBeenCalledWith(mockTransaction);
+  });
+
+  it('Calls OnDelete When Delete Button Clicked', () => {
+    render(
+      <table>
+        <tbody>
+          <TransactionTableRow
+            transaction={mockTransaction}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
+          />
+        </tbody>
+      </table>
+    );
+
+    const deleteButton = screen.getByLabelText('Delete transaction');
+    fireEvent.click(deleteButton);
+
+    expect(mockOnDelete).toHaveBeenCalledTimes(1);
+    expect(mockOnDelete).toHaveBeenCalledWith(mockTransaction);
+  });
+
+  it('Displays All Action Icons When All Handlers Provided', () => {
+    const { container } = render(
+      <table>
+        <tbody>
+          <TransactionTableRow
+            transaction={mockTransaction}
+            onApprove={mockOnApprove}
+            onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
+          />
+        </tbody>
+      </table>
+    );
+
+    const icons = container.querySelectorAll('svg');
+    expect(icons.length).toBe(4);
   });
 });

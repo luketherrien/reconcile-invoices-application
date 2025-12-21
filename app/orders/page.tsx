@@ -12,13 +12,17 @@ import {
 } from '../../source/types';
 import { ExactMatcher } from '../../source/services/exact-matcher';
 import { FuzzyMatcher } from '../../source/services/fuzzy-matcher';
+import { localStorageService } from '../../source/services/local-storage-service';
 import OrderTableFilters from '../components/order-table-filters';
 import OrderTable from '../components/order-table';
 import PageLayout from '../components/page-layout';
+import OrderDialog from '../components/order-dialog';
 import { DEFAULT_ROWS_PER_PAGE } from '../constants/pagination';
 
 export default function OrdersPage() {
   const [matches, setMatches] = useState<OrderMatch[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reviewState, setReviewState] = useState<ReviewStateEntry[]>([]);
@@ -27,15 +31,38 @@ export default function OrdersPage() {
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(DEFAULT_ROWS_PER_PAGE);
 
+  const [orderDialogOpen, setOrderDialogOpen] = useState(false);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [rematchTrigger, setRematchTrigger] = useState(0);
+
   useEffect(() => {
-    async function loadDataAndMatch() {
+    async function loadData() {
       try {
-        const ordersResponse = await fetch('/data/orders.json');
-        const transactionsResponse = await fetch('/data/transactions.json');
+        const loadedOrders = await localStorageService.loadOrders();
+        const loadedTransactions = await localStorageService.loadTransactions();
+        const loadedReviewState = localStorageService.loadReviewState();
 
-        const orders: Order[] = await ordersResponse.json();
-        const transactions: Transaction[] = await transactionsResponse.json();
+        setOrders(loadedOrders);
+        setTransactions(loadedTransactions);
+        setReviewState(loadedReviewState);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error loading orders:', error);
+        setError('Failed to load order data. Please refresh the page.');
+        setLoading(false);
+      }
+    }
 
+    loadData();
+  }, []);
+
+  useEffect(() => {
+    if (orders.length === 0 || transactions.length === 0) {
+      return;
+    }
+
+    async function runMatching() {
+      try {
         const exactMatcher = new ExactMatcher();
         const fuzzyMatcher = new FuzzyMatcher();
 
@@ -73,24 +100,54 @@ export default function OrdersPage() {
             });
           }
 
+          let overallStatus = Status.PendingReview;
+
+          const allTransactions = groups.flatMap((group) => group.transactions);
+          if (allTransactions.length > 0) {
+            const transactionStatuses = allTransactions.map((transaction) => {
+              const transactionId = `${transaction.orderId}:${transaction.customer}:${transaction.txnType}`;
+              const reviewEntry = reviewState.find(
+                (entry) => entry.orderId === order.orderId && entry.transactionId === transactionId
+              );
+              return reviewEntry?.status || Status.PendingReview;
+            });
+
+            const allApproved = transactionStatuses.every((status) => status === Status.Approved);
+            const allRejected = transactionStatuses.every((status) => status === Status.Rejected);
+
+            if (allApproved) {
+              overallStatus = Status.Approved;
+            } else if (allRejected) {
+              overallStatus = Status.Rejected;
+            }
+          }
+
           return {
             order,
             groups,
-            status: Status.PendingReview,
+            status: overallStatus,
           };
         });
 
         setMatches(allMatches);
-        setLoading(false);
       } catch (error) {
-        console.error('Error loading orders:', error);
-        setError('Failed to load order data. Please refresh the page.');
-        setLoading(false);
+        console.error('Error running matching:', error);
       }
     }
 
-    loadDataAndMatch();
-  }, [reviewState]);
+    runMatching();
+  }, [orders, transactions, reviewState, rematchTrigger]);
+
+  useEffect(() => {
+    const handleTransactionsUpdate = () => {
+      setRematchTrigger((prev) => prev + 1);
+    };
+
+    window.addEventListener('transactions-updated', handleTransactionsUpdate);
+    return () => {
+      window.removeEventListener('transactions-updated', handleTransactionsUpdate);
+    };
+  }, []);
 
   const filteredMatches = useMemo(() => {
     return matches
@@ -127,39 +184,117 @@ export default function OrdersPage() {
   };
 
   const handleApprove = (match: OrderMatch, transaction: Transaction) => {
-    console.log('Approved:', match, transaction);
+    const transactionId = `${transaction.orderId}:${transaction.customer}:${transaction.txnType}`;
+
+    const filteredReviewState = reviewState.filter(
+      (entry) => !(entry.orderId === match.order.orderId && entry.transactionId === transactionId)
+    );
+
+    const newEntry: ReviewStateEntry = {
+      orderId: match.order.orderId,
+      transactionId,
+      status: Status.Approved,
+      createdAt: new Date(),
+    };
+
+    const updatedReviewState = [...filteredReviewState, newEntry];
+    setReviewState(updatedReviewState);
+    localStorageService.saveReviewState(updatedReviewState);
   };
 
   const handleReject = (match: OrderMatch, transaction: Transaction) => {
     const transactionId = `${transaction.orderId}:${transaction.customer}:${transaction.txnType}`;
-    const newEntry: ReviewStateEntry = {
+
+    const filteredReviewState = reviewState.filter(
+      (entry) => !(entry.orderId === match.order.orderId && entry.transactionId === transactionId)
+    );
+
+    const reviewEntry: ReviewStateEntry = {
       orderId: match.order.orderId,
       transactionId,
       status: Status.Rejected,
       createdAt: new Date(),
     };
 
-    setReviewState([...reviewState, newEntry]);
+    const updatedReviewState = [...filteredReviewState, reviewEntry];
+    setReviewState(updatedReviewState);
+    localStorageService.saveReviewState(updatedReviewState);
+  };
+
+  const handleSaveOrder = (order: Order, oldOrder?: Order) => {
+    if (oldOrder) {
+      const updatedOrders = orders.map((existingOrder) =>
+        existingOrder.orderId === oldOrder.orderId ? order : existingOrder
+      );
+      setOrders(updatedOrders);
+      localStorageService.saveOrders(updatedOrders);
+
+      if (oldOrder.orderId !== order.orderId) {
+        const updatedReviewState = reviewState.map((entry) =>
+          entry.orderId === oldOrder.orderId
+            ? { ...entry, orderId: order.orderId }
+            : entry
+        );
+        setReviewState(updatedReviewState);
+        localStorageService.saveReviewState(updatedReviewState);
+      }
+    } else {
+      const updatedOrders = [...orders, order];
+      setOrders(updatedOrders);
+      localStorageService.saveOrders(updatedOrders);
+    }
+  };
+
+  const handleDeleteOrder = (order: Order) => {
+    const updatedOrders = orders.filter((existingOrder) => existingOrder.orderId !== order.orderId);
+    setOrders(updatedOrders);
+    localStorageService.saveOrders(updatedOrders);
+
+    const updatedReviewState = reviewState.filter((entry) => entry.orderId !== order.orderId);
+    setReviewState(updatedReviewState);
+    localStorageService.saveReviewState(updatedReviewState);
   };
 
   return (
-    <PageLayout loading={loading} error={error}>
-      <OrderTableFilters
-        selectedMethod={selectedMethod}
-        minConfidence={minConfidence}
-        onMethodChange={setSelectedMethod}
-        onConfidenceChange={setMinConfidence}
-      />
+    <>
+      <PageLayout loading={loading} error={error}>
+        <OrderTableFilters
+          selectedMethod={selectedMethod}
+          minConfidence={minConfidence}
+          onMethodChange={setSelectedMethod}
+          onConfidenceChange={setMinConfidence}
+        />
 
-      <OrderTable
-        matches={filteredMatches}
-        page={page}
-        rowsPerPage={rowsPerPage}
-        onPageChange={handleChangePage}
-        onRowsPerPageChange={handleChangeRowsPerPage}
-        onApprove={handleApprove}
-        onReject={handleReject}
+        <OrderTable
+          matches={filteredMatches}
+          page={page}
+          rowsPerPage={rowsPerPage}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          onApprove={handleApprove}
+          onReject={handleReject}
+          onAddOrder={() => {
+            setSelectedOrder(null);
+            setOrderDialogOpen(true);
+          }}
+          onEditOrder={(order) => {
+            setSelectedOrder(order);
+            setOrderDialogOpen(true);
+          }}
+          onDeleteOrder={handleDeleteOrder}
+        />
+      </PageLayout>
+
+      <OrderDialog
+        open={orderDialogOpen}
+        order={selectedOrder}
+        existingOrderIds={orders.map((o) => o.orderId)}
+        onSave={handleSaveOrder}
+        onCancel={() => {
+          setOrderDialogOpen(false);
+          setSelectedOrder(null);
+        }}
       />
-    </PageLayout>
+    </>
   );
 }

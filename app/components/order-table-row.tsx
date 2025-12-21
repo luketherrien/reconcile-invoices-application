@@ -12,10 +12,13 @@ import {
   TableBody,
   SxProps,
   Theme,
+  Tooltip,
 } from '@mui/material';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-import { OrderMatch, Transaction } from '../../source/types';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import { OrderMatch, Transaction, Order } from '../../source/types';
 import MethodChip from './method-chip';
 import ConfidenceChip from './confidence-chip';
 import TransactionTableRow from './transaction-table-row';
@@ -24,6 +27,8 @@ interface OrderTableRowProps {
   orderMatch: OrderMatch;
   onApprove: (orderMatch: OrderMatch, transaction: Transaction) => void;
   onReject: (orderMatch: OrderMatch, transaction: Transaction) => void;
+  onEdit: (order: Order) => void;
+  onDelete: (order: Order) => void;
 }
 
 const chipContainerStyles: SxProps<Theme> = {
@@ -51,6 +56,8 @@ export default function OrderTableRow({
   orderMatch,
   onApprove,
   onReject,
+  onEdit,
+  onDelete,
 }: OrderTableRowProps) {
   const [open, setOpen] = useState(false);
 
@@ -95,9 +102,33 @@ export default function OrderTableRow({
             </Box>
           )}
         </TableCell>
+        <TableCell>
+          <Box sx={chipContainerStyles}>
+            <Tooltip title="Edit order">
+              <IconButton
+                size="small"
+                color="primary"
+                onClick={() => onEdit(orderMatch.order)}
+                aria-label="Edit order"
+              >
+                <EditOutlinedIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Delete order">
+              <IconButton
+                size="small"
+                color="error"
+                onClick={() => onDelete(orderMatch.order)}
+                aria-label="Delete order"
+              >
+                <DeleteOutlineIcon />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        </TableCell>
       </TableRow>
       <TableRow>
-        <TableCell sx={collapseCellStyles} colSpan={8}>
+        <TableCell sx={collapseCellStyles} colSpan={9}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Box sx={collapseContainerStyles}>
               {orderMatch.groups.length === 0 ? (

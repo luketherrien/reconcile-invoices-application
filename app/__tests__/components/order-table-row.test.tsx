@@ -5,6 +5,8 @@ import { OrderMatch, Method, Status } from '../../../source/types';
 describe('Order Table Row', () => {
   const mockOnApprove = jest.fn();
   const mockOnReject = jest.fn();
+  const mockOnEdit = jest.fn();
+  const mockOnDelete = jest.fn();
 
   const mockOrderMatch: OrderMatch = {
     order: {
@@ -46,6 +48,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -65,6 +69,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -82,6 +88,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -101,6 +109,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -117,6 +127,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -138,6 +150,8 @@ describe('Order Table Row', () => {
             orderMatch={noMatchOrder}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -154,6 +168,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>
@@ -179,6 +195,8 @@ describe('Order Table Row', () => {
             orderMatch={mockOrderMatch}
             onApprove={mockOnApprove}
             onReject={mockOnReject}
+            onEdit={mockOnEdit}
+            onDelete={mockOnDelete}
           />
         </tbody>
       </table>

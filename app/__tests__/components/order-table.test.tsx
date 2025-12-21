@@ -91,6 +91,9 @@ describe('Order Table', () => {
   const mockOnRowsPerPageChange = jest.fn();
   const mockOnApprove = jest.fn();
   const mockOnReject = jest.fn();
+  const mockOnAddOrder = jest.fn();
+  const mockOnEditOrder = jest.fn();
+  const mockOnDeleteOrder = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -106,6 +109,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -128,6 +134,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -146,6 +155,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -163,6 +175,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -209,6 +224,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -255,6 +273,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -274,6 +295,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -296,6 +320,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -313,6 +340,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -330,6 +360,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -346,6 +379,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 
@@ -370,6 +406,9 @@ describe('Order Table', () => {
         onRowsPerPageChange={mockOnRowsPerPageChange}
         onApprove={mockOnApprove}
         onReject={mockOnReject}
+        onAddOrder={mockOnAddOrder}
+        onEditOrder={mockOnEditOrder}
+        onDeleteOrder={mockOnDeleteOrder}
       />
     );
 

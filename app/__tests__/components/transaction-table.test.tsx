@@ -35,6 +35,9 @@ describe('Transaction Table', () => {
 
   const mockOnPageChange = jest.fn();
   const mockOnRowsPerPageChange = jest.fn();
+  const mockOnAddTransaction = jest.fn();
+  const mockOnEditTransaction = jest.fn();
+  const mockOnDeleteTransaction = jest.fn();
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -48,6 +51,9 @@ describe('Transaction Table', () => {
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -68,6 +74,9 @@ describe('Transaction Table', () => {
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -84,6 +93,9 @@ describe('Transaction Table', () => {
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -99,6 +111,9 @@ describe('Transaction Table', () => {
         rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -125,6 +140,9 @@ describe('Transaction Table', () => {
         rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -151,6 +169,9 @@ describe('Transaction Table', () => {
         rowsPerPage={5}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -168,6 +189,9 @@ describe('Transaction Table', () => {
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -188,6 +212,9 @@ describe('Transaction Table', () => {
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 
@@ -203,6 +230,9 @@ describe('Transaction Table', () => {
         rowsPerPage={10}
         onPageChange={mockOnPageChange}
         onRowsPerPageChange={mockOnRowsPerPageChange}
+        onAddTransaction={mockOnAddTransaction}
+        onEditTransaction={mockOnEditTransaction}
+        onDeleteTransaction={mockOnDeleteTransaction}
       />
     );
 

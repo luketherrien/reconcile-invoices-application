@@ -1,12 +1,16 @@
-import { TableRow, TableCell, IconButton, Box, SxProps, Theme } from '@mui/material';
+import { TableRow, TableCell, IconButton, Box, SxProps, Theme, Tooltip } from '@mui/material';
 import ThumbUpOutlinedIcon from '@mui/icons-material/ThumbUpOutlined';
 import ThumbDownOutlinedIcon from '@mui/icons-material/ThumbDownOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { Transaction } from '../../source/types';
 
 interface TransactionTableRowProps {
   transaction: Transaction;
   onApprove?: () => void;
   onReject?: () => void;
+  onEdit?: (transaction: Transaction) => void;
+  onDelete?: (transaction: Transaction) => void;
 }
 
 const actionButtonsStyles: SxProps<Theme> = {
@@ -18,8 +22,12 @@ export default function TransactionTableRow({
   transaction,
   onApprove,
   onReject,
+  onEdit,
+  onDelete,
 }: TransactionTableRowProps) {
-  const hasActions = onApprove && onReject;
+  const hasApproveRejectActions = onApprove && onReject;
+  const hasEditDeleteActions = onEdit && onDelete;
+  const hasAnyActions = hasApproveRejectActions || hasEditDeleteActions;
 
   return (
     <TableRow>
@@ -30,25 +38,53 @@ export default function TransactionTableRow({
       <TableCell>{transaction.txnType}</TableCell>
       <TableCell>${transaction.txnAmount.toFixed(2)}</TableCell>
       <TableCell>{transaction.date}</TableCell>
-      {hasActions && (
+      {hasAnyActions && (
         <TableCell>
           <Box sx={actionButtonsStyles}>
-            <IconButton
-              color="success"
-              size="small"
-              onClick={onApprove}
-              aria-label="Approve match"
-            >
-              <ThumbUpOutlinedIcon />
-            </IconButton>
-            <IconButton
-              color="error"
-              size="small"
-              onClick={onReject}
-              aria-label="Reject match"
-            >
-              <ThumbDownOutlinedIcon />
-            </IconButton>
+            {hasApproveRejectActions && (
+              <>
+                <IconButton
+                  color="success"
+                  size="small"
+                  onClick={onApprove}
+                  aria-label="Approve match"
+                >
+                  <ThumbUpOutlinedIcon />
+                </IconButton>
+                <IconButton
+                  color="error"
+                  size="small"
+                  onClick={onReject}
+                  aria-label="Reject match"
+                >
+                  <ThumbDownOutlinedIcon />
+                </IconButton>
+              </>
+            )}
+            {hasEditDeleteActions && (
+              <>
+                <Tooltip title="Edit transaction">
+                  <IconButton
+                    color="primary"
+                    size="small"
+                    onClick={() => onEdit(transaction)}
+                    aria-label="Edit transaction"
+                  >
+                    <EditOutlinedIcon />
+                  </IconButton>
+                </Tooltip>
+                <Tooltip title="Delete transaction">
+                  <IconButton
+                    color="error"
+                    size="small"
+                    onClick={() => onDelete(transaction)}
+                    aria-label="Delete transaction"
+                  >
+                    <DeleteOutlineIcon />
+                  </IconButton>
+                </Tooltip>
+              </>
+            )}
           </Box>
         </TableCell>
       )}
