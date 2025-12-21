@@ -7,7 +7,7 @@ import {
   Transaction,
   OrderMatch,
   MethodMatch,
-  BlockListEntry,
+  ReviewStateEntry,
   Method,
   Status,
 } from '../../source/types';
@@ -32,7 +32,7 @@ export default function OrdersPage() {
   const [matches, setMatches] = useState<OrderMatch[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [blockList, setBlockList] = useState<BlockListEntry[]>([]);
+  const [reviewState, setReviewState] = useState<ReviewStateEntry[]>([]);
   const [selectedMethod, setSelectedMethod] = useState<'all' | Method>('all');
   const [minConfidence, setMinConfidence] = useState<number>(0);
   const [page, setPage] = useState(0);
@@ -53,13 +53,13 @@ export default function OrdersPage() {
         const exactMatches = await exactMatcher.matchOrders(
           orders,
           transactions,
-          { blockListEntries: blockList }
+          { reviewStateEntries: reviewState }
         );
 
         const fuzzyMatches = await fuzzyMatcher.matchOrders(
           orders,
           transactions,
-          { blockListEntries: blockList }
+          { reviewStateEntries: reviewState }
         );
 
         const allMatches: OrderMatch[] = orders.map((order) => {
@@ -101,7 +101,7 @@ export default function OrdersPage() {
     }
 
     loadDataAndMatch();
-  }, [blockList]);
+  }, [reviewState]);
 
   const filteredMatches = useMemo(() => {
     return matches
@@ -143,13 +143,14 @@ export default function OrdersPage() {
 
   const handleReject = (match: OrderMatch, transaction: Transaction) => {
     const transactionId = `${transaction.orderId}:${transaction.customer}:${transaction.txnType}`;
-    const newEntry: BlockListEntry = {
+    const newEntry: ReviewStateEntry = {
       orderId: match.order.orderId,
       transactionId,
+      status: Status.Rejected,
       createdAt: new Date(),
     };
 
-    setBlockList([...blockList, newEntry]);
+    setReviewState([...reviewState, newEntry]);
   };
 
   if (loading) {

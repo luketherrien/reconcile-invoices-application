@@ -6,5 +6,5 @@ export * from './order-match';
 export * from './match-score';
 export * from './status';
 export * from './method';
-export * from './block-list';
+export * from './review-state-entry';
 export * from './matcher-options';

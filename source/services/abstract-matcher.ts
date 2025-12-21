@@ -1,6 +1,6 @@
 import { Order, Transaction, Match, MatcherOptions, Method, Status } from '../types';
 import { MatcherService } from './matcher-service';
-import { isBlocked, getTransactionId } from './matcher-utility';
+import { isRejected, getTransactionId } from './matcher-utility';
 
 export abstract class AbstractMatcher implements MatcherService {
   protected abstract method: Method;
@@ -10,13 +10,13 @@ export abstract class AbstractMatcher implements MatcherService {
     transactions: Transaction[],
     matcherOptions: MatcherOptions = {}
   ): Promise<Match[]> {
-    const { blockListEntries = [] } = matcherOptions;
+    const { reviewStateEntries = [] } = matcherOptions;
     const matches: Match[] = [];
 
     for (const order of orders) {
       const availableTransactions = transactions.filter((transaction) => {
         const transactionId = getTransactionId(transaction);
-        return !isBlocked(order.orderId, transactionId, blockListEntries);
+        return !isRejected(order.orderId, transactionId, reviewStateEntries);
       });
 
       const result = this.match(order, availableTransactions, matcherOptions);

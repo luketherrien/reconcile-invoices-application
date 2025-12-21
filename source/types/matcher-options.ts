@@ -1,6 +1,6 @@
-import { BlockListEntry } from './block-list';
+import { ReviewStateEntry } from './review-state-entry';
 
 export type MatcherOptions = {
-  blockListEntries?: BlockListEntry[];
+  reviewStateEntries?: ReviewStateEntry[];
   fuzzyThreshold?: number;
 };

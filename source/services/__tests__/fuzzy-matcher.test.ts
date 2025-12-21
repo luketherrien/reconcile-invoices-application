@@ -1,5 +1,5 @@
 import { FuzzyMatcher } from '../fuzzy-matcher'
-import { Method, Order, Transaction } from '../../types'
+import { Method, Order, Transaction, Status } from '../../types'
 
 describe('Fuzzy Matcher', () => {
   const matcher = new FuzzyMatcher()
@@ -42,11 +42,11 @@ describe('Fuzzy Matcher', () => {
   })
 
   it('Respects Block List', async () => {
-    const blockListEntries = [
-      { orderId: '18G', transactionId: '1BG:Alexis Abe:payment', createdAt: new Date() },
+    const reviewStateEntries = [
+      { orderId: '18G', transactionId: '1BG:Alexis Abe:payment', status: Status.Rejected, createdAt: new Date() },
     ]
 
-    const actual = await matcher.matchOrders(orders, transactions, { blockListEntries })
+    const actual = await matcher.matchOrders(orders, transactions, { reviewStateEntries })
 
     expect(actual[0].transactions).toHaveLength(0)
   })

@@ -1,24 +1,32 @@
-import { isBlocked, getTransactionId } from '../matcher-utility'
-import { BlockListEntry, Transaction } from '../../types'
+import { isRejected, getTransactionId } from '../matcher-utility'
+import { ReviewStateEntry, Transaction, Status } from '../../types'
 
-describe('Is Blocked', () => {
-  const blockListEntries: BlockListEntry[] = [
-    { orderId: '18G', transactionId: '1BG', createdAt: new Date() },
-    { orderId: '20S', transactionId: 'ZOS', createdAt: new Date() },
+describe('Is Rejected', () => {
+  const reviewStateEntries: ReviewStateEntry[] = [
+    { orderId: '18G', transactionId: '1BG', status: Status.Rejected, createdAt: new Date() },
+    { orderId: '20S', transactionId: 'ZOS', status: Status.Rejected, createdAt: new Date() },
   ]
 
-  it('Returns True When Pair Exists', () => {
-    const actual = isBlocked('18G', '1BG', blockListEntries)
+  it('Returns True When Rejected Pair Exists', () => {
+    const actual = isRejected('18G', '1BG', reviewStateEntries)
     expect(actual).toBe(true)
   })
 
   it('Returns False When Pair Does Not Exist', () => {
-    const actual = isBlocked('99X', 'NONE', blockListEntries)
+    const actual = isRejected('99X', 'NONE', reviewStateEntries)
     expect(actual).toBe(false)
   })
 
-  it('Returns False When Empty Block List', () => {
-    const actual = isBlocked('18G', '1BG', [])
+  it('Returns False When Empty Review State', () => {
+    const actual = isRejected('18G', '1BG', [])
+    expect(actual).toBe(false)
+  })
+
+  it('Returns False When Pair Exists But Not Rejected', () => {
+    const approvedEntries: ReviewStateEntry[] = [
+      { orderId: '18G', transactionId: '1BG', status: Status.Approved, createdAt: new Date() },
+    ]
+    const actual = isRejected('18G', '1BG', approvedEntries)
     expect(actual).toBe(false)
   })
 })

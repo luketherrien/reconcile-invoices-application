@@ -1,12 +1,15 @@
-import { BlockListEntry, Transaction } from '../types';
+import { ReviewStateEntry, Transaction, Status } from '../types';
 
-export function isBlocked(
+export function isRejected(
   orderId: string,
   transactionId: string,
-  blockListEntries: BlockListEntry[]
+  reviewStateEntries: ReviewStateEntry[]
 ): boolean {
-  return blockListEntries.some(
-    (entry) => entry.orderId === orderId && entry.transactionId === transactionId
+  return reviewStateEntries.some(
+    (entry) =>
+      entry.orderId === orderId &&
+      entry.transactionId === transactionId &&
+      entry.status === Status.Rejected
   );
 }
 
