@@ -286,6 +286,7 @@ export default function OrdersPage() {
       </PageLayout>
 
       <OrderDialog
+        key={selectedOrder?.orderId || 'new'}
         open={orderDialogOpen}
         order={selectedOrder}
         existingOrderIds={orders.map((o) => o.orderId)}

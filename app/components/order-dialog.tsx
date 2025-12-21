@@ -96,7 +96,7 @@ export default function OrderDialog({
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth key={order?.orderId || 'new'}>
+    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>{isEditMode ? 'Edit Order' : 'Add New Order'}</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={formStackStyles}>

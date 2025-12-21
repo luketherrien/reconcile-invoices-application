@@ -103,7 +103,7 @@ export default function TransactionDialog({
   };
 
   return (
-    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth key={transaction ? `${transaction.orderId}-${transaction.txnType}` : 'new'}>
+    <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
       <DialogTitle>
         {isEditMode ? 'Edit Transaction' : 'Add New Transaction'}
       </DialogTitle>

@@ -88,6 +88,7 @@ export default function TransactionsPage() {
       </PageLayout>
 
       <TransactionDialog
+        key={selectedTransaction ? `${selectedTransaction.orderId}-${selectedTransaction.txnType}` : 'new'}
         open={transactionDialogOpen}
         transaction={selectedTransaction}
         onSave={handleSaveTransaction}

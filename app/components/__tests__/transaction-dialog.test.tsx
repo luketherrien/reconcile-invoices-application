@@ -187,6 +187,62 @@ describe('TransactionDialog', () => {
       )
       expect(mockOnCancel).toHaveBeenCalled()
     })
+
+    it('Updates Fields When Switching To Different Transaction', () => {
+      const firstTransaction: Transaction = {
+        customer: 'First Customer',
+        orderId: 'ORD001',
+        date: '2023-01-15',
+        item: 'Item One',
+        price: 100.0,
+        txnType: 'payment',
+        txnAmount: 100.0,
+      }
+
+      const secondTransaction: Transaction = {
+        customer: 'Second Customer',
+        orderId: 'ORD002',
+        date: '2023-02-20',
+        item: 'Item Two',
+        price: 200.0,
+        txnType: 'refund',
+        txnAmount: 200.0,
+      }
+
+      const { rerender } = render(
+        <TransactionDialog
+          key={`${firstTransaction.orderId}-${firstTransaction.txnType}`}
+          open={true}
+          transaction={firstTransaction}
+          onSave={mockOnSave}
+          onCancel={mockOnCancel}
+        />
+      )
+
+      expect(screen.getByLabelText(/customer/i)).toHaveValue('First Customer')
+      expect(screen.getByLabelText(/order id/i)).toHaveValue('ORD001')
+      expect(screen.getByLabelText(/^item$/i)).toHaveValue('Item One')
+      expect(screen.getByLabelText(/^price$/i)).toHaveValue(100)
+      expect(screen.getByLabelText(/transaction type/i)).toHaveValue('payment')
+      expect(screen.getByLabelText(/transaction amount/i)).toHaveValue(100)
+
+      rerender(
+        <TransactionDialog
+          key={`${secondTransaction.orderId}-${secondTransaction.txnType}`}
+          open={true}
+          transaction={secondTransaction}
+          onSave={mockOnSave}
+          onCancel={mockOnCancel}
+        />
+      )
+
+      expect(screen.getByLabelText(/customer/i)).toHaveValue('Second Customer')
+      expect(screen.getByLabelText(/order id/i)).toHaveValue('ORD002')
+      expect(screen.getByLabelText(/^item$/i)).toHaveValue('Item Two')
+      expect(screen.getByLabelText(/^price$/i)).toHaveValue(200)
+      expect(screen.getByLabelText(/transaction type/i)).toHaveValue('refund')
+      expect(screen.getByLabelText(/transaction amount/i)).toHaveValue(200)
+    })
   })
 
   describe('Validation', () => {

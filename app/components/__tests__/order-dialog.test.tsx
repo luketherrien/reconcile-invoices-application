@@ -148,6 +148,56 @@ describe('OrderDialog', () => {
       )
       expect(mockOnCancel).toHaveBeenCalled()
     })
+
+    it('Updates Fields When Switching To Different Order', () => {
+      const firstOrder: Order = {
+        customer: 'First Customer',
+        orderId: 'ORD001',
+        date: '2023-01-15',
+        item: 'Item One',
+        price: 100.0,
+      }
+
+      const secondOrder: Order = {
+        customer: 'Second Customer',
+        orderId: 'ORD002',
+        date: '2023-02-20',
+        item: 'Item Two',
+        price: 200.0,
+      }
+
+      const { rerender } = render(
+        <OrderDialog
+          key={firstOrder.orderId}
+          open={true}
+          order={firstOrder}
+          existingOrderIds={['ORD001', 'ORD002']}
+          onSave={mockOnSave}
+          onCancel={mockOnCancel}
+        />
+      )
+
+      expect(screen.getByLabelText(/customer/i)).toHaveValue('First Customer')
+      expect(screen.getByLabelText(/order id/i)).toHaveValue('ORD001')
+      expect(screen.getByLabelText(/item/i)).toHaveValue('Item One')
+      expect(screen.getByLabelText(/price/i)).toHaveValue(100)
+
+      rerender(
+        <OrderDialog
+          key={secondOrder.orderId}
+          open={true}
+          order={secondOrder}
+          existingOrderIds={['ORD001', 'ORD002']}
+          onSave={mockOnSave}
+          onCancel={mockOnCancel}
+        />
+      )
+
+      expect(screen.getByLabelText(/customer/i)).toHaveValue('Second Customer')
+      expect(screen.getByLabelText(/order id/i)).toHaveValue('ORD002')
+      expect(screen.getByLabelText(/item/i)).toHaveValue('Item Two')
+      expect(screen.getByLabelText(/price/i)).toHaveValue(200)
+    })
   })
 
   describe('Validation', () => {
