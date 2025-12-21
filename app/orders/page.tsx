@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
+import { Box, LinearProgress } from '@mui/material';
 import {
   Order,
   Transaction,
@@ -12,6 +13,7 @@ import {
 } from '../../source/types';
 import { ExactMatcher } from '../../source/services/exact-matcher';
 import { FuzzyMatcher } from '../../source/services/fuzzy-matcher';
+import { LLMMatcher } from '../../source/services/llm-matcher';
 import { localStorageService } from '../../source/services/local-storage-service';
 import OrderTableFilters from '../components/order-table-filters';
 import OrderTable from '../components/order-table';
@@ -34,6 +36,7 @@ export default function OrdersPage() {
   const [orderDialogOpen, setOrderDialogOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [rematchTrigger, setRematchTrigger] = useState(0);
+  const [llmLoading, setLlmLoading] = useState(false);
 
   useEffect(() => {
     async function loadData() {
@@ -78,9 +81,11 @@ export default function OrdersPage() {
           { reviewStateEntries: reviewState }
         );
 
-        const allMatches: OrderMatch[] = orders.map((order) => {
-          const exactMatch = exactMatches.find((m) => m.order.orderId === order.orderId);
-          const fuzzyMatch = fuzzyMatches.find((m) => m.order.orderId === order.orderId);
+        const buildMatches = (llmMatches: typeof exactMatches = []) => {
+          return orders.map((order) => {
+            const exactMatch = exactMatches.find((m) => m.order.orderId === order.orderId);
+            const fuzzyMatch = fuzzyMatches.find((m) => m.order.orderId === order.orderId);
+            const llmMatch = llmMatches.find((m) => m.order.orderId === order.orderId);
 
           const groups: MethodMatch[] = [];
 
@@ -97,6 +102,14 @@ export default function OrdersPage() {
               method: Method.Fuzzy,
               confidence: fuzzyMatch.confidence,
               transactions: fuzzyMatch.transactions,
+            });
+          }
+
+          if (llmMatch && llmMatch.transactions.length > 0) {
+            groups.push({
+              method: Method.LLM,
+              confidence: llmMatch.confidence,
+              transactions: llmMatch.transactions,
             });
           }
 
@@ -122,14 +135,29 @@ export default function OrdersPage() {
             }
           }
 
-          return {
-            order,
-            groups,
-            status: overallStatus,
-          };
-        });
+            return {
+              order,
+              groups,
+              status: overallStatus,
+            };
+          });
+        };
 
-        setMatches(allMatches);
+        setMatches(buildMatches());
+
+        const llmMatcher = new LLMMatcher();
+        setLlmLoading(true);
+        llmMatcher.matchOrders(
+          orders,
+          transactions,
+          { reviewStateEntries: reviewState }
+        ).then((llmMatches) => {
+          setMatches(buildMatches(llmMatches));
+        }).catch((llmError) => {
+          console.warn('LLM matching failed (this is expected if API not configured):', llmError);
+        }).finally(() => {
+          setLlmLoading(false);
+        });
       } catch (error) {
         console.error('Error running matching:', error);
       }
@@ -257,6 +285,11 @@ export default function OrdersPage() {
 
   return (
     <>
+      {llmLoading && (
+        <Box sx={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999 }}>
+          <LinearProgress />
+        </Box>
+      )}
       <PageLayout loading={loading} error={error}>
         <OrderTableFilters
           selectedMethod={selectedMethod}

@@ -65,6 +65,9 @@ export default function OrderTableFilters({
             <MenuItem value={Method.Fuzzy}>
               <MethodChip method={Method.Fuzzy} />
             </MenuItem>
+            <MenuItem value={Method.LLM}>
+              <MethodChip method={Method.LLM} />
+            </MenuItem>
           </Select>
         </FormControl>
 

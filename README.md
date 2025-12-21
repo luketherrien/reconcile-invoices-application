@@ -18,6 +18,22 @@ cp .env.example .env
 
 Get your Firebase credentials from [Firebase Console](https://console.firebase.google.com/) (Project Settings → General → Your apps) and update the `.env` file with your values.
 
+### Firebase AI (LLM Matcher)
+
+The application includes an optional LLM-based matcher using Firebase Gemini AI. To enable it:
+
+1. **Enable Firebase AI API** in your Firebase project:
+   - Visit the [Firebase AI Console](https://console.firebase.google.com/project/_/ailogic/)
+   - Click "Get started" to enable the `firebasevertexai.googleapis.com` API
+   - Wait a few minutes for the API to propagate
+
+2. **Set the model name** in your `.env` file:
+   ```
+   NEXT_PUBLIC_VERTEX_MODEL_NAME=gemini-2.0-flash-exp
+   ```
+
+If the Firebase AI API is not enabled, the LLM matcher will fail gracefully and exact/fuzzy matchers will still work.
+
 ## Development
 
 ```shell

@@ -19,7 +19,7 @@ export abstract class AbstractMatcher implements MatcherService {
         return !isRejected(order.orderId, transactionId, reviewStateEntries);
       });
 
-      const result = this.match(order, availableTransactions, matcherOptions);
+      const result = await this.match(order, availableTransactions, matcherOptions);
 
       matches.push({
         order,
@@ -37,5 +37,5 @@ export abstract class AbstractMatcher implements MatcherService {
     order: Order,
     transactions: Transaction[],
     matcherOptions: MatcherOptions
-  ): { transactions: Transaction[]; confidence: number };
+  ): { transactions: Transaction[]; confidence: number } | Promise<{ transactions: Transaction[]; confidence: number }>;
 }
